@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>눌러보시긔ㅋ 😏</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+  }
+
+  h1 {
+    position: absolute;
+    top: 60px;
+    text-align: center;
+    font-size: 26px;
+  }
+
+  button {
+    position: absolute;
+    padding: 16px 26px;
+    font-size: 20px;
+    border: none;
+    border-radius: 999px;
+    background: hotpink;
+    color: white;
+    cursor: pointer;
+  }
+
+  #success {
+    position: absolute;
+    font-size: 60px;
+    font-weight: bold;
+    display: none;
+    animation: pop 0.5s ease-out;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>눌러보시긔ㅋ 💕</h1>
+<button id="runBtn">눌러봐</button>
+<div id="success">앙 기무띠 😎🔥</div>
+
+<script>
+const btn = document.getElementById("runBtn");
+const success = document.getElementById("success");
+
+function moveButton() {
+  const padding = 20;
+  const maxX = window.innerWidth - btn.offsetWidth - padding;
+  const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+btn.addEventListener("touchstart", moveButton);
+btn.addEventListener("mouseover", moveButton);
+
+btn.addEventListener("click", () => {
+  btn.style.display = "none";
+  success.style.display = "block";
+});
+</script>
+
+</body>
+</html>
